@@ -1,0 +1,3 @@
+select required_object,case when to_regclass(required_object) is null then 'MISSING' else 'PRESENT' end status from (values ('public.profiles'),('public.dzongkhags'),('public.gewogs'),('public.listings'),('public.listing_media'),('public.content_items'),('public.content_media'),('public.team_members'),('public.hero_slides'),('public.inquiries'),('public.site_settings'),('storage.buckets'),('storage.objects')) x(required_object) order by required_object;
+select id,public,file_size_limit from storage.buckets where id='site-media';
+select setting_value from public.site_settings where setting_key='database_version';
